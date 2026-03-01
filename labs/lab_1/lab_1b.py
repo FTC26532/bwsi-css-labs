@@ -35,20 +35,34 @@ def simple_calculator(operation: str, num1: float, num2: float) -> float:
         else:
             raise ValueError("Cannot divide by zero.")
     else:
-        raise ValueError("Invalid operation. Please choose from 'add', 'subtract', 'multiply', or 'divide'.")
+        print("Invalid operation. Please choose from 'add', 'subtract', 'multiply', or 'divide'.")
+        operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+        return simple_calculator(num1, num2, operation)
+    
+
+
 
 def main():
     
     print(f"===== Simple Calculator =====")
 
-    # Ask the user for sample input    
-    num1 = float(input("Enter the first number: "))
-    num2 = float(input("Enter the second number: "))
-    operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+    # Ask the user for sample input
+    
+    num1 = (input("Enter the first number: "))
+    num2 = (input("Enter the second number: "))
+    result = False
+    while result == False:
+        if type(num1) == float and type(num2) == float:
+            
+            operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
 
-    # Perform the calculation and display the result
-    result = simple_calculator(operation, num1, num2)
-    print(f"The result of {operation}ing {num1} and {num2} is: {result}")
+            # Perform the calculation and display the result
+            result = simple_calculator(operation, num1, num2)
+            print(f"The result of {operation}ing {num1} and {num2} is: {result}")
+            result = True
+        else:
+            num1 = (input("Needs to be a number enter the first number: "))
+            num2 = (input("Needs to be a number enter the second number: "))
 
 
 if __name__ == "__main__":
